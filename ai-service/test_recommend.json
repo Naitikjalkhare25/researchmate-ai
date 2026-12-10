@@ -1,0 +1,11 @@
+{
+  "objective": "deep learning approaches for real-time object detection in autonomous driving",
+  "papers": [
+    {"paperId": "arxiv-2401.00001", "title": "YOLOv10: Real-Time End-to-End Object Detection", "abstract": "We present YOLOv10, a real-time object detection architecture achieving state-of-the-art speed-accuracy trade-offs for autonomous driving perception tasks.", "authors": ["A. Chen", "B. Liu"], "publicationYear": 2024, "source": "arxiv", "category": "Deep Learning", "citationCount": 150},
+    {"paperId": "arxiv-2401.00002", "title": "Federated Learning for Privacy-Preserving Medical Imaging", "abstract": "Federated learning enables hospitals to collaboratively train models without sharing patient data across institutions.", "authors": ["C. Wu"], "publicationYear": 2023, "source": "arxiv", "category": "Machine Learning", "citationCount": 80},
+    {"paperId": "openalex-W123", "title": "Vision Transformers for Autonomous Vehicle Perception", "abstract": "We study vision transformer architectures for multi-camera 3D object detection in self-driving scenarios, improving detection accuracy on nuScenes benchmark.", "authors": ["D. Park"], "publicationYear": 2024, "source": "openalex", "category": "Deep Learning", "citationCount": 45},
+    {"paperId": "openalex-W456", "title": "A Survey of Classical Software Testing Methods", "abstract": "A comprehensive survey of unit testing, integration testing, and regression testing practices in traditional software engineering.", "authors": ["E. Smith"], "publicationYear": 2015, "source": "openalex", "category": "Software Engineering", "citationCount": 210},
+    {"paperId": "arxiv-2401.00003", "title": "CNN-based Vehicle Detection for Driver Assistance", "abstract": "Convolutional neural networks for real-time vehicle detection and lane detection in driver assistance systems.", "authors": ["F. Kim"], "publicationYear": 2022, "source": "arxiv", "category": "Deep Learning", "citationCount": 30}
+  ],
+  "weights": {"semantic": 0.7, "keyword": 0.2, "recency": 0.1}
+}

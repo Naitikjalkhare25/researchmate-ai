@@ -1,0 +1,33 @@
+# ResearchMate AI — Python AI Service Dependencies
+# Install with: pip install -r requirements.txt
+
+# Web Framework
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+
+# ML / NLP
+sentence-transformers==2.7.0
+scikit-learn==1.4.2
+numpy==1.26.4
+pandas==2.2.1
+
+# PDF Processing
+PyMuPDF==1.24.1
+
+# MLflow Experiment Tracking
+mlflow==2.11.1
+
+# DVC Data Version Control
+dvc==3.49.0
+
+# HTTP Client (for data ingestion pipeline)
+httpx==0.27.0
+requests==2.31.0
+
+# Data Processing
+python-dateutil==2.9.0
+
+# Utilities
+pydantic==2.6.4
+python-dotenv==1.0.1

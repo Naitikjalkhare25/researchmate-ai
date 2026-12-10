@@ -1,0 +1,44 @@
+# DVC Pipeline — ResearchMate AI
+# Reproducible data versioning for academic paper datasets
+# 
+# To run the full pipeline:
+#   dvc repro
+#
+# To run a specific stage:
+#   dvc repro ingest
+#
+# To view pipeline DAG:
+#   dvc dag
+
+stages:
+  ingest:
+    cmd: python ai-service/pipelines/ingest.py --query "machine learning" --max 100
+    deps:
+      - ai-service/pipelines/ingest.py
+    outs:
+      - dataset/raw:
+          cache: true
+          persist: true
+
+  preprocess:
+    cmd: >
+      python ai-service/pipelines/preprocess.py 
+      --input $(python -c "import os,glob; files=sorted(glob.glob('dataset/raw/papers_raw_*.csv')); print(files[-1] if files else 'dataset/raw/papers_raw.csv')")
+    deps:
+      - ai-service/pipelines/preprocess.py
+      - dataset/raw
+    outs:
+      - dataset/processed:
+          cache: true
+          persist: true
+
+  evaluate:
+    cmd: python ai-service/pipelines/evaluate.py
+    deps:
+      - ai-service/pipelines/evaluate.py
+      - ai-service/app/services/recommender.py
+      - ai-service/app/services/embeddings.py
+      - dataset/processed
+    metrics:
+      - dataset/processed/eval_metrics.json:
+          cache: false

@@ -1,0 +1,78 @@
+# ============================================================
+# ResearchMate AI — .gitignore
+# ============================================================
+
+# Environment variables — NEVER commit these
+.env
+.env.local
+.env.production
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Frontend build output
+frontend/dist/
+frontend/.vite/
+
+# Backend uploads
+backend/uploads/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# AI Service model cache
+ai-service/models/cache/
+ai-service/.cache/
+
+# MLflow artifacts
+mlruns/
+mlartifacts/
+
+# DVC
+# (DVC cache is tracked separately — do not ignore .dvc files)
+.dvc/cache/
+.dvc/tmp/
+
+# Dataset files (versioned by DVC — only track .dvc pointer files)
+dataset/raw/*.csv
+dataset/raw/*.json
+dataset/processed/*.csv
+dataset/processed/*.json
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# Docker
+docker-data/
+
+# Test coverage
+coverage/
+.nyc_output/
+htmlcov/

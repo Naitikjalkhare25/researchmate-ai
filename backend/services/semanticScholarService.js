@@ -10,14 +10,15 @@ const BASE_URL = 'https://api.semanticscholar.org/graph/v1';
 const API_KEY = process.env.SEMANTIC_SCHOLAR_API_KEY || '';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-let lastRequestTime = 0;
+
+// Throttle: 1.1s between requests (without key). Module-level for the process lifetime.
+let _lastRequestTime = 0;
 
 async function throttle() {
-  const minInterval = API_KEY ? 100 : 1100; // 10/s with key, ~1/s without
-  const now = Date.now();
-  const wait = minInterval - (now - lastRequestTime);
+  const minInterval = API_KEY ? 100 : 1200;
+  const wait = minInterval - (Date.now() - _lastRequestTime);
   if (wait > 0) await sleep(wait);
-  lastRequestTime = Date.now();
+  _lastRequestTime = Date.now();
 }
 
 function getHeaders() {
@@ -69,7 +70,7 @@ function normalizePaper(paper) {
 
 const FIELDS = 'paperId,title,abstract,authors,year,externalIds,url,openAccessPdf,citationCount';
 
-export async function searchSemanticScholar({ query, category, author, yearFrom, yearTo, maxResults = 20 }, retries = 2) {
+export async function searchSemanticScholar({ query, category, author, yearFrom, yearTo, maxResults = 20 }, retries = 1) {
   const searchTerm = author ? `${query || ''} ${author}`.trim() : (query || 'machine learning');
   const cacheKey = `ss:${JSON.stringify({ searchTerm, yearFrom, yearTo })}`;
   const cached = getSearchCache(cacheKey);

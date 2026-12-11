@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.services.embeddings import get_model, MODEL_NAME
+from app.services.embeddings import get_model, MODEL_NAME, get_backend
 from app.monitoring.metrics import get_metrics
 
 router = APIRouter()
@@ -15,10 +15,10 @@ def model_info():
     model = get_model()
     return {
         "model_name": MODEL_NAME,
-        "embedding_dimension": model.get_sentence_embedding_dimension(),
-        "max_seq_length": model.max_seq_length,
-        "device": str(model.device),
-        "note": "Pre-trained model from sentence-transformers. Not trained from scratch.",
+        "embedding_dimension": 384,
+        "backend": get_backend(),
+        "device": "cpu",
+        "note": "Pre-trained model. Not trained from scratch.",
     }
 
 

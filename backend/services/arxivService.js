@@ -82,11 +82,11 @@ export async function searchArxiv({ query, category, author, yearFrom, yearTo, m
   if (cached) return cached;
 
   const parts = [];
-  if (query) parts.push(`all:${encodeURIComponent(query)}`);
-  if (author) parts.push(`au:${encodeURIComponent(author)}`);
+  if (query) parts.push(`all:${query}`);
+  if (author) parts.push(`au:${author}`);
   if (category && CATEGORY_MAP[category]) parts.push(`cat:${CATEGORY_MAP[category]}`);
 
-  const searchQuery = parts.length > 0 ? parts.join('+AND+') : 'all:machine+learning';
+  const searchQuery = parts.length > 0 ? parts.join(' AND ') : 'all:machine learning';
 
   const params = new URLSearchParams({
     search_query: searchQuery,
